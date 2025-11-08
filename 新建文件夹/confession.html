@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>给我最爱的人</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            love: {
+              primary: '#FF5E87',
+              secondary: '#FFB6C1',
+              accent: '#FF85A2',
+              light: '#FFF0F3',
+              dark: '#E64980'
+            }
+          },
+          fontFamily: {
+            romantic: ['Dancing Script', 'cursive'],
+            main: ['Poppins', 'sans-serif']
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+      .animate-beat {
+        animation: beat 1.5s ease-in-out infinite;
+      }
+      .bg-gradient-romantic {
+        background: linear-gradient(135deg, #FF9A9E 0%, #FAD0C4 99%, #FAD0C4 100%);
+      }
+      .bg-hearts {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath fill='%23FF5E87' fill-opacity='0.1' d='M12.8 31.6c-.7-.7-1.8-1.1-2.8-1.1s-2.1.4-2.8 1.1C6.4 32.3 6 33.4 6 34.5c0 1.1.4 2.2 1.2 3l31.9 29.9 31.9-29.9c.8-.8 1.2-1.9 1.2-3 0-1.1-.4-2.2-1.2-3s-2.1-1.1-2.8-1.1-1.8.4-2.8 1.1L50 60.1 15.6 34.5c-.7-.7-1.8-1.1-2.8-1.1z'%3E%3C/path%3E%3C/svg%3E");
+      }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    @keyframes beat {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.2); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.2); }
+      70% { transform: scale(1); }
+    }
+    
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #FF5E87;
+      transform: rotate(45deg);
+      animation: heartfall linear forwards;
+    }
+    
+    .heart:before, .heart:after {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background-color: #FF5E87;
+      border-radius: 50%;
+      position: absolute;
+    }
+    
+    .heart:before {
+      top: -10px;
+      left: 0;
+    }
+    
+    .heart:after {
+      top: 0;
+      left: -10px;
+    }
+    
+    @keyframes heartfall {
+      to {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+    
+    .typing-cursor {
+      border-right: 2px solid #FF5E87;
+      animation: blink 0.7s infinite;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-romantic bg-hearts overflow-x-hidden font-main text-gray-800">
+  <!-- 音乐播放控制 -->
+  <div class="fixed top-4 right-4 z-50">
+    <button id="musicToggle" class="w-12 h-12 rounded-full bg-white/80 backdrop-blur-sm shadow-lg flex items-center justify-center text-love-primary hover:bg-white transition-all duration-300">
+      <i id="musicIcon" class="fa fa-music text-xl"></i>
+    </button>
+    <audio id="bgMusic" loop>
+      <source src="https://music.163.com/song/media/outer/url?id=1433340213.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <!-- 主容器 -->
+  <div class="container mx-auto px-4 py-12 min-h-screen flex flex-col items-center justify-center">
+    <!-- 标题区域 -->
+    <div class="text-center mb-12 animate-float">
+      <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-romantic font-bold text-love-dark text-shadow-lg mb-4 opacity-0" id="title">
+        亲爱的[对方名字]
+      </h1>
+      <div class="relative inline-block">
+        <div class="h-1 bg-gradient-to-r from-transparent via-love-primary to-transparent w-0 mx-auto transition-all duration-1000" id="underline"></div>
+      </div>
+    </div>
+
+    <!-- 心形动画 -->
+    <div class="mb-12 relative">
+      <div class="w-40 h-40 md:w-56 md:h-56 mx-auto relative opacity-0" id="heartContainer">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="text-love-primary text-[clamp(1.5rem,3vw,2.5rem)] font-romantic font-bold animate-beat">
+            ❤️
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 表白内容 -->
+    <div class="max-w-2xl mx-auto bg-white/80 backdrop-blur-md rounded-2xl shadow-xl p-8 md:p-10 transform transition-all duration-500 hover:shadow-2xl opacity-0" id="messageContainer">
+      <p class="text-[clamp(1.1rem,2vw,1.3rem)] leading-relaxed mb-6 text-center">
+        <span id="typingText" class="typing-cursor"></span>
+      </p>
+      
+      <div class="text-center mt-8">
+        <div class="inline-flex items-center justify-center gap-6 opacity-0" id="buttons">
+          <button id="acceptBtn" class="px-8 py-3 bg-love-primary hover:bg-love-dark text-white font-semibold rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-love-primary focus:ring-opacity-50">
+            <i class="fa fa-heart mr-2"></i>我愿意
+          </button>
+          <button id="rejectBtn" class="px-8 py-3 bg-white text-love-primary border border-love-primary hover:bg-love-light font-semibold rounded-full shadow-md transform transition-all duration-300 hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-love-primary focus:ring-opacity-50">
+            <i class="fa fa-times mr-2"></i>再考虑
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 结果模态框 -->
+    <div id="resultModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 opacity-0 pointer-events-none transition-opacity duration-500">
+      <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 transform transition-all duration-500 scale-90" id="modalContent">
+        <div class="text-center">
+          <div class="w-20 h-20 bg-love-light rounded-full flex items-center justify-center mx-auto mb-4">
+            <i id="resultIcon" class="fa fa-heart text-4xl text-love-primary animate-beat"></i>
+          </div>
+          <h2 id="resultTitle" class="text-2xl font-bold text-gray-800 mb-2">我们在一起啦！</h2>
+          <p id="resultMessage" class="text-gray-600 mb-6">这是我们爱情故事的开始...</p>
+          <button id="celebrateBtn" class="px-6 py-3 bg-love-primary hover:bg-love-dark text-white font-semibold rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 focus:outline-none">
+            <i class="fa fa-star mr-2"></i>开始我们的故事
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="mt-auto py-4 text-center text-gray-600 text-sm">
+    <p>用❤️制作 | <span id="currentYear"></span></p>
+  </footer>
+
+  <script>
+    // 获取当前年份
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    
+    // 音乐控制
+    const musicToggle = document.getElementById('musicToggle');
+    const musicIcon = document.getElementById('musicIcon');
+    const bgMusic = document.getElementById('bgMusic');
+    
+    musicToggle.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play().catch(e => console.log('自动播放失败:', e));
+        musicIcon.classList.remove('fa-music');
+        musicIcon.classList.add('fa-pause');
+      } else {
+        bgMusic.pause();
+        musicIcon.classList.remove('fa-pause');
+        musicIcon.classList.add('fa-music');
+      }
+    });
+    
+    // 创建心形元素
+    function createHearts() {
+      const numberOfHearts = 20;
+      const container = document.body;
+      
+      for (let i = 0; i < numberOfHearts; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.classList.add('heart');
+          
+          // 随机位置和样式
+          const left = Math.random() * 100;
+          const size = Math.random() * 15 + 10;
+          const delay = Math.random() * 5;
+          const duration = Math.random() * 10 + 10;
+          
+          heart.style.left = `${left}vw`;
+          heart.style.width = `${size}px`;
+          heart.style.height = `${size}px`;
+          heart.style.animationDuration = `${duration}s`;
+          heart.style.animationDelay = `${delay}s`;
+          heart.style.opacity = Math.random() * 0.5 + 0.2;
+          
+          // 随机颜色
+          const hue = 340 + Math.random() * 40; // 保持在粉色系
+          const saturation = 80 + Math.random() * 20;
+          const lightness = 60 + Math.random() * 20;
+          heart.style.backgroundColor = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+          
+          // 随机旋转
+          heart.style.transform = `rotate(${Math.random() * 90 - 45}deg)`;
+          
+          // 随机心形大小
+          const beforeAfterSize = size * 0.9;
+          heart.style.setProperty('--heart-size', `${size}px`);
+          
+          // 设置伪元素样式
+          const style = document.createElement('style');
+          style.textContent = `
+            .heart:before, .heart:after {
+              width: ${beforeAfterSize}px;
+              height: ${beforeAfterSize}px;
+              background-color: hsl(${hue}, ${saturation}%, ${lightness}%);
+            }
+            .heart:before {
+              top: -${beforeAfterSize/2}px;
+              left: 0;
+            }
+            .heart:after {
+              top: 0;
+              left: -${beforeAfterSize/2}px;
+            }
+          `;
+          
+          heart.appendChild(style);
+          container.appendChild(heart);
+          
+          // 动画结束后移除元素
+          setTimeout(() => {
+            heart.remove();
+          }, (duration + delay) * 1000);
+        }, i * 200);
+      }
+    }
+    
+    // 打字机效果
+    function typeWriter(text, element, speed = 50, callback = null) {
+      let i = 0;
+      const typing = () => {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typing, speed);
+        } else {
+          // 移除光标
+          element.classList.remove('typing-cursor');
+          if (callback) callback();
+        }
+      };
+      typing();
+    }
+    
+    // 页面加载动画
+    function initPage() {
+      // 显示标题
+      const title = document.getElementById('title');
+      setTimeout(() => {
+        title.classList.add('animate-fadeIn');
+        title.style.opacity = '1';
+        
+        // 显示下划线
+        setTimeout(() => {
+          const underline = document.getElementById('underline');
+          underline.style.width = '100%';
+          
+          // 显示心形
+          setTimeout(() => {
+            const heartContainer = document.getElementById('heartContainer');
+            heartContainer.style.opacity = '1';
+            heartContainer.style.animation = 'float 6s ease-in-out infinite';
+            
+            // 创建心形动画
+            createHearts();
+            
+            // 显示消息容器
+            setTimeout(() => {
+              const messageContainer = document.getElementById('messageContainer');
+              messageContainer.style.opacity = '1';
+              messageContainer.style.transform = 'translateY(0)';
+              
+              // 开始打字机效果
+              const typingText = document.getElementById('typingText');
+              const confessionText = "从遇见你的那一刻起，我的世界便有了不一样的色彩。\n\n你的笑容如阳光般温暖，你的眼神如星辰般璀璨，每当想起你，我的心都会不由自主地加速跳动。\n\n我想告诉你，我爱你，不仅仅是今天，而是从过去到未来的每一天。\n\n愿意做我的女朋友吗？";
+              
+              typeWriter(confessionText, typingText, 50, () => {
+                // 显示按钮
+                setTimeout(() => {
+                  const buttons = document.getElementById('buttons');
+                  buttons.style.opacity = '1';
+                }, 500);
+              });
+            }, 1000);
+          }, 1000);
+        }, 800);
+      }, 500);
+    }
+    
+    // 按钮事件
+    document.getElementById('acceptBtn').addEventListener('click', () => {
+      const resultModal = document.getElementById('resultModal');
+      const modalContent = document.getElementById('modalContent');
+      
+      resultModal.style.opacity = '1';
+      resultModal.style.pointerEvents = 'auto';
+      
+      setTimeout(() => {
+        modalContent.style.scale = '1';
+      }, 100);
+      
+      // 播放庆祝效果
+      createCelebration();
+    });
+    
+    // 调皮的拒绝按钮
+    document.getElementById('rejectBtn').addEventListener('mouseover', () => {
+      const rejectBtn = document.getElementById('rejectBtn');
+      const x = Math.random() * (window.innerWidth - rejectBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - rejectBtn.offsetHeight);
+      
+      // 确保按钮不会移出可视区域
+      x = Math.max(0, Math.min(x, window.innerWidth - rejectBtn.offsetWidth));
+      y = Math.max(0, Math.min(y, window.innerHeight - rejectBtn.offsetHeight));
+      
+      rejectBtn.style.position = 'absolute';
+      rejectBtn.style.left = `${x}px`;
+      rejectBtn.style.top = `${y}px`;
+    });
+    
+    // 庆祝效果
+    function createCelebration() {
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.classList.add('absolute');
+          
+          // 随机颜色
+          const colors = ['#FF5E87', '#FFB6C1', '#FF85A2', '#FF9A9E', '#FAD0C4'];
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          
+          // 随机大小和位置
+          const size = Math.random() * 10 + 5;
+          const left = Math.random() * 100;
+          const top = -10;
+          
+          confetti.style.width = `${size}px`;
+          confetti.style.height = `${size}px`;
+          confetti.style.backgroundColor = color;
+          confetti.style.left = `${left}vw`;
+          confetti.style.top = `${top}vh`;
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          
+          // 随机旋转和动画
+          const rotation = Math.random() * 360;
+          const duration = Math.random() * 5 + 3;
+          const delay = Math.random() * 2;
+          
+          confetti.style.transform = `rotate(${rotation}deg)`;
+          confetti.style.animation = `confetti ${duration}s ease-in ${delay}s forwards`;
+          
+          document.body.appendChild(confetti);
+          
+          // 动画结束后移除元素
+          setTimeout(() => {
+            confetti.remove();
+          }, (duration + delay) * 1000);
+        }, i * 20);
+      }
+    }
+    
+    // 添加庆祝动画样式
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes confetti {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+    
+    // 庆祝按钮事件
+    document.getElementById('celebrateBtn').addEventListener('click', () => {
+      // 这里可以添加更多庆祝效果或跳转到新页面
+      createCelebration();
+      
+      // 重定向到一个浪漫的页面（示例）
+      setTimeout(() => {
+        window.location.href = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+      }, 2000);
+    });
+    
+    // 初始化页面
+    window.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+</html>
+    
